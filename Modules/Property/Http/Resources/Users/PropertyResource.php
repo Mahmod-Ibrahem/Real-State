@@ -23,11 +23,12 @@ class PropertyResource extends JsonResource
             'slug' => $this->slug,
             'name' => $this->name,
             'description' => str_replace('&nbsp;', ' ', strip_tags($this->description)),
-            'sqft' => $this->sqft,
+            'size_sqm' => $this->size_sqm,
             'floor' => $this->floor,
             'bedrooms' => $this->bedrooms,
             'bathrooms' => $this->bathrooms,
             'price' => $this->price,
+            'price_per_sqm' => $this->pricePerSquareMetre(),
             'lowest_monthly_installment' => $this->whenLoaded('paymentPlans', fn () => $this->paymentPlans
                 ->min(fn (PropertyPaymentPlan $plan) => $plan->monthlyInstallment((int) $this->price))),
             'payment_plans' => $this->whenLoaded('paymentPlans', fn () => $this->paymentPlans

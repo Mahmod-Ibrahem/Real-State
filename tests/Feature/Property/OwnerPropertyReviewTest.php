@@ -295,7 +295,7 @@ class OwnerPropertyReviewTest extends TestCase
         return [
             ...$property->only([
                 'name', 'description', 'price', 'address', 'bedrooms', 'bathrooms', 'garages', 'floor', 'year_built',
-                'sqft', 'google_map', 'country_id', 'city_id', 'area_id', 'property_type_id', 'property_classification_id',
+                'size_sqm', 'google_map', 'country_id', 'city_id', 'area_id', 'property_type_id', 'property_classification_id',
             ]),
             'purpose' => $property->purpose->value,
             'status' => $property->status->value,
@@ -315,7 +315,7 @@ class OwnerPropertyReviewTest extends TestCase
             'price' => 1500000,
             'address' => '12 Nile Street',
             'year_built' => 2015,
-            'sqft' => 1200,
+            'size_sqm' => 120,
             'country_id' => $area->city->country_id,
             'city_id' => $area->city_id,
             'area_id' => $area->id,

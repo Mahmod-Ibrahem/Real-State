@@ -25,7 +25,7 @@ class Property extends Model
 
     public const MIN_GALLERY_IMAGES = 5;
 
-    protected $fillable = ['slug', 'name', 'description', 'address', 'price', 'bedrooms', 'bathrooms', 'garages', 'year_built', 'sqft',
+    protected $fillable = ['slug', 'name', 'description', 'address', 'price', 'bedrooms', 'bathrooms', 'garages', 'year_built', 'size_sqm',
         'google_map', 'is_published', 'property_type_id', 'area_id',
         'city_id', 'property_classification_id', 'purpose', 'status', 'floor', 'country_id', 'maintenance_deposit_percent',
         'finishing', 'delivery_year', 'compound_id', 'requested_compound_name'];
@@ -65,6 +65,15 @@ class Property extends Model
     public function isReady(): bool
     {
         return $this->delivery_year === null || $this->delivery_year <= now()->year;
+    }
+
+    public function pricePerSquareMetre(): ?int
+    {
+        if (! $this->purpose->quotesPricePerSquareMetre()) {
+            return null;
+        }
+
+        return (int) round($this->price / $this->size_sqm);
     }
 
     public function propertyType(): \Illuminate\Database\Eloquent\Relations\BelongsTo

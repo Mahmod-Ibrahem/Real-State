@@ -32,6 +32,18 @@ class PropertyDetailTest extends TestCase
                 ->where('relatedProperties.data.0.id', $related->id));
     }
 
+    public function test_sale_properties_show_a_price_per_square_metre_and_rentals_do_not(): void
+    {
+        $sale = Property::factory()->create(['is_published' => true, 'purpose' => 'sale', 'price' => 5400000, 'size_sqm' => 120]);
+        $rental = Property::factory()->create(['is_published' => true, 'purpose' => 'rent', 'price' => 25000, 'size_sqm' => 120]);
+
+        $this->get(route('listing.show', $sale->slug))
+            ->assertInertia(fn ($page) => $page->where('property.size_sqm', 120)->where('property.price_per_sqm', 45000));
+
+        $this->get(route('listing.show', $rental->slug))
+            ->assertInertia(fn ($page) => $page->where('property.price_per_sqm', null));
+    }
+
     public function test_properties_that_are_not_listed_are_not_found(): void
     {
         $unpublished = Property::factory()->create(['is_published' => false]);

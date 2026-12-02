@@ -46,12 +46,14 @@ class PropertyFactory extends Factory
             'description' => implode("\n\n", $this->faker->paragraphs(3)),
             'address' => $this->faker->streetAddress(),
             'image' => asset('assets/images/property/1.jpg'),
-            'price' => $this->faker->numberBetween(50, 2000) * 1000,
+            'price' => fn (array $attributes) => $this->priceFor(ListingPurpose::from(
+                $attributes['purpose'] instanceof ListingPurpose ? $attributes['purpose']->value : $attributes['purpose']
+            ), (int) $attributes['size_sqm']),
             'bedrooms' => $bedrooms,
             'bathrooms' => $this->faker->numberBetween(1, max(1, $bedrooms - 1)),
             'garages' => $this->faker->numberBetween(0, 3),
             'year_built' => $this->faker->numberBetween(1990, (int) date('Y')),
-            'sqft' => $this->faker->numberBetween(600, 5000),
+            'size_sqm' => $bedrooms * $this->faker->numberBetween(35, 60) + $this->faker->numberBetween(20, 60),
             'floor' => (string) $this->faker->numberBetween(0, 20),
             'google_map' => '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3455.284334901057!2d31.18099511981128!3d29.999991010346022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145846765e2334ff%3A0x29022126e13689c5!2z2KfZhNmH2LHZhdiMINmF2K3Yp9mB2LjYqSDYp9mE2KzZitiy2Kk!5e0!3m2!1sar!2seg!4v1744709563856!5m2!1sar!2seg" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
             'is_published' => $this->faker->boolean(80),
@@ -73,6 +75,15 @@ class PropertyFactory extends Factory
             'owner_id' => fn () => User::query()->orderBy('id')->value('id') ?? User::factory()->create()->id,
             'review_status' => ReviewStatus::Approved,
         ];
+    }
+
+    /** Egyptian market rates: 30k–80k EGP per m² to buy, 100–400 EGP per m² a month to rent. */
+    private function priceFor(ListingPurpose $purpose, int $sizeSqm): int
+    {
+        return match ($purpose) {
+            ListingPurpose::Sale => (int) round($sizeSqm * $this->faker->numberBetween(30000, 80000), -4),
+            ListingPurpose::Rent => (int) round($sizeSqm * $this->faker->numberBetween(100, 400), -2),
+        };
     }
 
     public function ownedBy(User $owner): static

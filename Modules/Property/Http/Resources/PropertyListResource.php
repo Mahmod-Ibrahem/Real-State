@@ -25,7 +25,7 @@ class PropertyListResource extends JsonResource
             'is_published' => $this->is_published,
             'bedrooms' => $this->bedrooms,
             'bathrooms' => $this->bathrooms,
-            'sqft' => $this->sqft,
+            'size_sqm' => $this->size_sqm,
             'price' => $this->price,
         ];
     }

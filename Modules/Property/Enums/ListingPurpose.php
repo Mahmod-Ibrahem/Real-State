@@ -30,6 +30,11 @@ enum ListingPurpose: string
         return $this === self::Sale;
     }
 
+    public function quotesPricePerSquareMetre(): bool
+    {
+        return $this === self::Sale;
+    }
+
     /**
      * Options for selects, tabs and filters: [['id' => 'sale', 'name' => 'For Sale'], ...]
      */

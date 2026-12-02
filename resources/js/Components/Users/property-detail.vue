@@ -17,7 +17,7 @@
                         <li class="list-inline-item">
                             <span class="d-flex align-items-center me-4">
                                 <i class="mdi mdi-arrow-expand-all fs-4 me-2 text-primary"></i>
-                                <span class="text-muted fs-5">{{ props.property.sqft }} Sqf</span>
+                                <span class="text-muted fs-5">{{ formatNumber(props.property.size_sqm) }} m²</span>
                             </span>
                         </li>
                         <li class="list-inline-item" v-if="props.property.floor">
@@ -51,6 +51,7 @@
                             <span class="d-flex align-items-center me-4">
                                 <i class="mdi mdi-currency-usd fs-4  text-primary"></i>
                                 <span class="text-muted fs-5">EGP {{ props.property.price }}</span>
+                                <span v-if="props.property.price_per_sqm" class="ms-2 text-sm text-slate-500">({{ formatNumber(props.property.price_per_sqm) }} EGP / m²)</span>
                             </span>
                         </li>
 
@@ -224,6 +225,7 @@ import CompoundPanel from './CompoundPanel.vue';
 import ListedBy from './ListedBy.vue';
 import PropertyTags from './PropertyTags.vue';
 import PaymentPlans from './PaymentPlans.vue';
+import {formatNumber} from '@/Composables/useFormatters.js';
 import '../../../css/app.css';
 import {ref, watch} from "vue";
 import {useToast} from 'vue-toastification'

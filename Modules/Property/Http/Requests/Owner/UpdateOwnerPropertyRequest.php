@@ -30,7 +30,7 @@ class UpdateOwnerPropertyRequest extends FormRequest
             'floor' => ['nullable', 'string'],
             'garages' => ['nullable', 'numeric'],
             'year_built' => ['nullable', 'numeric'],
-            'sqft' => ['required', 'numeric'],
+            'size_sqm' => ['required', 'integer', 'min:1', 'max:100000'],
             'google_map' => ['nullable', 'string'],
             'country_id' => ['required', 'exists:countries,id'],
             'city_id' => ['required', Rule::exists('cities', 'id')->where('country_id', $this->input('country_id'))],

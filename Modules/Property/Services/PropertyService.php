@@ -144,7 +144,7 @@ final class PropertyService
 
         if (is_numeric($term)) {
             $query->orWhere('price', $term)
-                ->orWhere('sqft', $term)
+                ->orWhere('size_sqm', $term)
                 ->orWhere('bedrooms', $term)
                 ->orWhere('bathrooms', $term);
         }

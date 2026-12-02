@@ -25,7 +25,7 @@ return new class extends Migration {
             $table->integer('year_built')->nullable();
             $table->string('finishing', 20)->index();
             $table->unsignedSmallInteger('delivery_year')->nullable()->index();
-            $table->integer('sqft');
+            $table->unsignedInteger('size_sqm');
             $table->mediumText('google_map')->nullable();
             $table->boolean('is_published')->default(0);
             $table->foreignId('property_type_id')->constrained('property_types')->onDelete('cascade');

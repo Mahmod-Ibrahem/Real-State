@@ -73,7 +73,7 @@
                             class="list-unstyled mt-3 py-3 border-top border-bottom d-flex align-items-center justify-content-between">
                             <li class="d-flex align-items-center me-3">
                                 <i class="mdi mdi-arrow-expand-all fs-5 me-2 text-primary"></i>
-                                <span class="text-muted">{{ item.sqft }} sqf</span>
+                                <span class="text-muted">{{ formatNumber(item.size_sqm) }} m²</span>
                             </li>
 
                             <li class="d-flex align-items-center me-3">
@@ -90,6 +90,7 @@
                             <li class="list-inline-item mb-0">
                                 <span class="text-muted">Price</span>
                                 <p class="fw-medium mb-0">EGP {{ item.price }}</p>
+                                <span v-if="item.price_per_sqm" class="block text-xs text-slate-500">{{ formatNumber(item.price_per_sqm) }} EGP / m²</span>
                             </li>
                         </ul>
                         <div v-if="item.owner" class="mt-[12px] border-t border-slate-100 pt-[12px]">
@@ -107,6 +108,7 @@ import {onMounted, defineProps} from 'vue';
 import feather from 'feather-icons';
 import OwnerLink from '@/Components/Users/OwnerLink.vue';
 import CompoundLine from '@/Components/Users/CompoundLine.vue';
+import {formatNumber} from '@/Composables/useFormatters.js';
 import PropertyTags from '@/Components/Users/PropertyTags.vue';
 import PropertyStatusRibbon from '@/Components/Users/PropertyStatusRibbon.vue';
 import {Link} from '@inertiajs/inertia-vue3';

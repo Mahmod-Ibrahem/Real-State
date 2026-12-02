@@ -64,7 +64,7 @@
             <TextField v-model="form.bathrooms" label="Bathrooms" type="number" min="0" :error="form.errors.bathrooms"/>
             <TextField v-model="form.garages" label="Garages" type="number" min="0" :error="form.errors.garages"/>
             <TextField v-model="form.floor" label="Floor" placeholder="e.g. 3 or Ground" :error="form.errors.floor"/>
-            <TextField v-model="form.sqft" label="Area (sq ft)" type="number" min="0" required :error="form.errors.sqft"/>
+            <TextField v-model="form.size_sqm" label="Size (m²)" type="number" min="1" required :error="form.errors.size_sqm"/>
             <SelectField v-model="form.finishing" label="Finishing" :options="finishing_types" placeholder="Select finishing"
                          required :error="form.errors.finishing"/>
             <YearPickerField v-if="form.purpose === 'sale'" v-model="form.delivery_year" label="Delivery"
@@ -137,7 +137,7 @@ const form = useForm({
     bathrooms: props.property?.bathrooms ?? '',
     garages: props.property?.garages ?? '',
     floor: props.property?.floor ?? '',
-    sqft: props.property?.sqft ?? '',
+    size_sqm: props.property?.size_sqm ?? '',
     year_built: props.property?.year_built ?? '',
     finishing: props.property?.finishing ?? '',
     delivery_year: props.property?.delivery_year ?? '',

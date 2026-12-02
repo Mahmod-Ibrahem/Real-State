@@ -13,7 +13,7 @@ A modern, full-stack real estate platform built with Laravel 11 and Vue 3, enabl
   - Property status (buy, rent, sell)
   - Location (country, city, area)
   - Property classification
-  - Price range, bedrooms, bathrooms, square footage
+  - Price range, bedrooms, bathrooms, size (m²) with price per m²
 - **Property Details** - Each listing includes:
   - Multiple high-quality images with gallery view
   - Detailed descriptions (multilingual support)

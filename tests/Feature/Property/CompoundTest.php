@@ -270,7 +270,7 @@ class CompoundTest extends TestCase
             'description' => '<p>Close to the metro.</p>',
             'price' => 1500000,
             'address' => '12 Nile Street',
-            'sqft' => 1200,
+            'size_sqm' => 120,
             'country_id' => $area->city->country_id,
             'city_id' => $area->city_id,
             'area_id' => $area->id,

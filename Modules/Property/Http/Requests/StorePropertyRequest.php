@@ -29,7 +29,7 @@ class StorePropertyRequest extends FormRequest
             'floor' => ['nullable', 'string'],
             'garages' => ['nullable', 'numeric'],
             'year_built' => ['nullable', 'numeric'],
-            'sqft' => ['required', 'numeric'],
+            'size_sqm' => ['required', 'integer', 'min:1', 'max:100000'],
             'google_map' => ['nullable', 'string'],
             'is_published' => ['nullable', 'boolean'],
             'country_id' => ['required', 'exists:countries,id'],

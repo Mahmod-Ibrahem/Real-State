@@ -30,7 +30,7 @@ class PropertyResource extends JsonResource
             'year_built' => $this->year_built,
             'finishing' => $this->finishing->value,
             'delivery_year' => $this->delivery_year,
-            'sqft' => $this->sqft,
+            'size_sqm' => $this->size_sqm,
             'floor' => $this->floor,
             'google_map' => $this->google_map,
             'is_published' => $this->is_published,

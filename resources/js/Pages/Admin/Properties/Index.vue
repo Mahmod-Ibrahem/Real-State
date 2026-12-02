@@ -64,7 +64,7 @@
                 </TableCell>
                 <TableCell align="right" class="whitespace-nowrap tabular-nums">{{ formatNumber(property.price) }}</TableCell>
                 <TableCell variant="muted" class="whitespace-nowrap">
-                    {{ property.bedrooms }} bd · {{ property.bathrooms }} ba · {{ formatNumber(property.sqft) }} sq ft
+                    {{ property.bedrooms }} bd · {{ property.bathrooms }} ba · {{ formatNumber(property.size_sqm) }} m²
                 </TableCell>
                 <TableCell align="right">
                     <RowActions :edit-href="route('admin.properties.edit', property.id)"

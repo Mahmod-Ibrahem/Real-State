@@ -168,6 +168,11 @@ and `Support/DemoImages`, which call into the modules' seeders.
   for admins and owners alike. Creating needs 5 `gallery_images`. Updating counts the saved photos that aren't in
   `removed_image_ids` plus the new ones (the update requests' `after()` check), so removing photos can't drop a
   property below 5. The error is shown on the gallery (`gallery_images`).
+- **Size is in square metres**, as Egypt quotes it: `size_sqm`, a required whole number of at least 1, labelled
+  "Size (m²)" in forms and shown as "120 m²". Nothing is stored or shown in square feet. **Sale** properties also show
+  a **price per m²** (`ListingPurpose::quotesPricePerSquareMetre()`, `Property::pricePerSquareMetre()`, the price ÷
+  the size, rounded), derived on every read like plan amounts and never stored. Cards show it under the price
+  ("45,000 EGP / m²") and the property page next to it (`price_per_sqm` on the public resources, `null` for rent).
 - **Finishing and delivery:** every property has a required `finishing` (`FinishingType`: core_and_shell /
   semi_finished / fully_finished / furnished). Only **Sale** properties have a `delivery_year`
   (`ListingPurpose::allowsDeliveryDate()`); empty means ready to move, and a year that
