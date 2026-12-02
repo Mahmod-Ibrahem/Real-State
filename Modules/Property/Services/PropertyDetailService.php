@@ -22,7 +22,7 @@ final class PropertyDetailService
                 'propertyImages',
                 'paymentPlans',
                 'compound:id,slug,name,image,developer_id',
-                'compound.developer:id,name,logo',
+                'compound.developer:id,slug,name,logo',
                 'owner' => fn (BelongsTo $owner) => $owner
                     ->select(['id', 'name', 'avatar', 'phone', 'phone_verified_at', 'whatsapp_phone', 'created_at'])
                     ->withCount(['properties as listed_properties_count' => fn (Builder $properties) => $properties->active()]),

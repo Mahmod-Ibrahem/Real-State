@@ -10,12 +10,18 @@
         <header class="overflow-hidden rounded-xl border-[1px] border-slate-200 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.08)]">
             <img :src="compound.image" :alt="compound.name" class="h-56 w-full object-cover md:h-80"/>
             <div class="flex flex-col items-start gap-[16px] p-6 sm:flex-row sm:items-center">
-                <img v-if="compound.developer?.logo" :src="compound.developer.logo" :alt="compound.developer.name"
-                     class="h-14 w-14 shrink-0 rounded-lg border-[1px] border-slate-200 bg-white object-contain"/>
+                <Link v-if="compound.developer?.logo" :href="route('developers.show', compound.developer.slug)" class="shrink-0">
+                    <img :src="compound.developer.logo" :alt="compound.developer.name"
+                         class="h-14 w-14 rounded-lg border-[1px] border-slate-200 bg-white object-contain"/>
+                </Link>
                 <div class="min-w-0">
                     <h1 class="m-0 text-2xl font-semibold text-slate-900">{{ compound.name }}</h1>
                     <span class="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-slate-500">
-                        <span v-if="compound.developer">by {{ compound.developer.name }}</span>
+                        <span v-if="compound.developer">
+                            by
+                            <Link :href="route('developers.show', compound.developer.slug)"
+                                  class="font-medium text-slate-700 no-underline transition-colors hover:text-sky-500">{{ compound.developer.name }}</Link>
+                        </span>
                         <span v-if="compound.developer && compound.location" aria-hidden="true">·</span>
                         <span v-if="compound.location" class="inline-flex items-center gap-1">
                             <MapPinIcon class="h-4 w-4 text-slate-400" aria-hidden="true"/>{{ compound.location }}
@@ -25,7 +31,7 @@
             </div>
         </header>
 
-        <dl v-if="stats.units" class="m-0 mt-[24px] grid grid-cols-2 gap-[12px] md:grid-cols-4">
+        <dl v-if="stats.units" class="m-0 mt-[24px] grid gap-[12px] sm:grid-cols-3">
             <div v-for="stat in statCards" :key="stat.label"
                  class="rounded-xl border-[1px] border-slate-200 bg-white p-[16px] shadow-[0_1px_3px_rgba(15,23,42,0.08)]">
                 <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">{{ stat.label }}</dt>
@@ -80,7 +86,7 @@
 
 <script setup>
 import {computed} from 'vue';
-import {Head} from '@inertiajs/vue3';
+import {Head, Link} from '@inertiajs/vue3';
 import {CheckIcon, MapPinIcon} from '@heroicons/vue/20/solid';
 import navbar from '@/Components/Users/navbar/navbar.vue';
 import featured from '@/Components/Users/featured-properties-two.vue';
@@ -90,9 +96,9 @@ import backtotop from '@/Components/Users/back-to-top.vue';
 import {formatNumber} from '@/Composables/useFormatters.js';
 
 const props = defineProps({
-    // Public CompoundResource: name, description, image, gallery, developer {name, logo}, location
+    // Public CompoundResource: name, description, image, gallery, developer {slug, name, logo}, location
     compound: {type: Object, required: true},
-    // Derived from the listed units: units, min_price, max_price, from_monthly, delivery {ready, years}
+    // Derived from the listed units: units, min_price, max_price, from_monthly
     stats: {type: Object, required: true},
     // Amenities grouped by feature type: {type: [{id, name}]}
     amenities: {type: [Object, Array], default: () => ({})},
@@ -107,11 +113,6 @@ const priceRange = computed(() => {
     return min === max ? `${formatNumber(min)} EGP` : `${formatNumber(min)} – ${formatNumber(max)} EGP`;
 });
 
-const delivery = computed(() => {
-    const {ready, years} = props.stats.delivery;
-    return [...(ready ? ['Ready to move'] : []), ...years].join(' · ');
-});
-
 const statCards = computed(() => [
     {label: 'Units listed', value: formatNumber(props.stats.units)},
     {label: 'Price range', value: priceRange.value},
@@ -119,7 +120,6 @@ const statCards = computed(() => [
         label: 'Installments',
         value: props.stats.from_monthly === null ? 'Cash only' : `From ${formatNumber(props.stats.from_monthly)} EGP / month`,
     },
-    {label: 'Delivery', value: delivery.value},
 ]);
 
 const metaDescription = computed(() => {

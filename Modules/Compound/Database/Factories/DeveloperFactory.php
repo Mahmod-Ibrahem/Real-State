@@ -14,6 +14,7 @@ class DeveloperFactory extends Factory
     {
         return [
             'name' => $this->faker->unique()->company() . ' Developments',
+            'description' => $this->faker->paragraph(),
         ];
     }
 

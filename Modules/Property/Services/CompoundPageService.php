@@ -41,7 +41,7 @@ final class CompoundPageService
     /**
      * Figures over the compound's listed units only, derived on every read so they follow the units.
      *
-     * @return array{units: int, min_price: ?int, max_price: ?int, from_monthly: ?int, delivery: array{ready: bool, years: list<int>}}
+     * @return array{units: int, min_price: ?int, max_price: ?int, from_monthly: ?int}
      */
     public function statsFor(Compound $compound): array
     {
@@ -55,15 +55,6 @@ final class CompoundPageService
             'min_price' => $prices->min_price === null ? null : (int) $prices->min_price,
             'max_price' => $prices->max_price === null ? null : (int) $prices->max_price,
             'from_monthly' => $this->lowestMonthlyInstallment($compound),
-            'delivery' => [
-                'ready' => $this->listedUnitsOf($compound)->deliveredBy(now()->year)->exists(),
-                'years' => $this->listedUnitsOf($compound)
-                    ->where('delivery_year', '>', now()->year)
-                    ->distinct()
-                    ->orderBy('delivery_year')
-                    ->pluck('delivery_year')
-                    ->all(),
-            ],
         ];
     }
 

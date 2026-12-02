@@ -26,6 +26,10 @@
             <SelectField v-model="form.compound_id" label="Compound" :options="areaCompounds" :disabled="!form.area_id"
                          placeholder="Select an area first" :hint="compoundHint"
                          :error="form.errors.compound_id"/>
+            <TextField v-if="form.area_id && !form.compound_id" v-model="form.requested_compound_name"
+                       label="Compound not listed?" placeholder="Type the compound's name"
+                       hint="An admin adds it and links this property. Leave empty if it isn't in a compound."
+                       :error="form.errors.requested_compound_name"/>
             <TextField v-model="form.address" label="Address" placeholder="Street and building" required
                        :error="form.errors.address"/>
             <TextField v-model="form.google_map" label="Google Maps embed" type="textarea" :rows="3"
@@ -120,6 +124,7 @@ const form = useForm({
     city_id: props.property?.city_id ?? '',
     area_id: props.property?.area_id ?? '',
     compound_id: props.property?.compound_id ?? '',
+    requested_compound_name: props.property?.requested_compound_name ?? '',
     address: props.property?.address ?? '',
     google_map: props.property?.google_map ?? '',
     purpose: props.property?.purpose ?? '',

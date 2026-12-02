@@ -16,6 +16,7 @@ class PropertyListResource extends JsonResource
             'property_type' => $this->propertyType->name,
             'city' => $this->city->name,
             'area' => $this->area->name,
+            'requested_compound_name' => $this->requested_compound_name,
             'owner' => $this->owner->name,
             'purpose' => $this->purpose->value,
             'status' => $this->status->value,

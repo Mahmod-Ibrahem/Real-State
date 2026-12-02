@@ -19,6 +19,7 @@ class UpdateDeveloperRequest extends FormRequest
                 'required', 'string', 'max:255',
                 Rule::unique('developers', 'name->' . app()->getLocale())->ignore($this->route('developer')),
             ],
+            'description' => ['nullable', 'string', 'max:2000'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,avif', 'max:2048'],
         ];
     }

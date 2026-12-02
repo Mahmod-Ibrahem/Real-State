@@ -11,6 +11,7 @@ use Modules\Property\Http\Controllers\Admin\PropertyListingStateController;
 use Modules\Property\Http\Controllers\Admin\PropertyTypeController as AdminPropertyTypeController;
 use Modules\Property\Http\Controllers\Admin\RejectPropertyController;
 use Modules\Property\Http\Controllers\CompoundPageController;
+use Modules\Property\Http\Controllers\DeveloperPageController;
 use Modules\Property\Http\Controllers\FavouriteListingController;
 use Modules\Property\Http\Controllers\FeatureController;
 use Modules\Property\Http\Controllers\ListingController;
@@ -30,6 +31,7 @@ Route::get('/property/{PropertyType:slug}', [PropertyTypeController::class, 'sho
 Route::resource('favourite-listing', FavouriteListingController::class)->only(['index', 'store', 'destroy']);
 Route::get('owners/{owner}', OwnerPageController::class)->name('owners.show');
 Route::get('compounds/{compound:slug}', CompoundPageController::class)->name('compounds.show');
+Route::get('developers/{developer:slug}', DeveloperPageController::class)->name('developers.show');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('properties', [PropertyController::class, 'index'])->name('properties.index')

@@ -4,6 +4,9 @@
                @close="emit('close')" @submit="save">
         <TextField v-model="form.name" label="Name" placeholder="e.g. Nile Crest Developments" required
                    :error="form.errors.name || form.errors.database"/>
+        <TextField v-model="form.description" label="About" type="textarea" :rows="4"
+                   placeholder="Who they are, their track record and notable projects"
+                   hint="Shown on the developer's public page." :error="form.errors.description"/>
         <ImageField v-model="form.logo" label="Logo" :current-url="developer?.logo ?? ''" :aspect-ratio="1"
                     :max-width="400" hint="A square logo. JPG, PNG, WEBP or AVIF." :required="!developer"
                     :error="form.errors.logo"/>
@@ -26,6 +29,7 @@ const emit = defineEmits(['close']);
 
 const fields = () => ({
     name: props.developer?.name ?? '',
+    description: props.developer?.description ?? '',
     // Only a newly cropped file; empty keeps the saved logo
     logo: null,
 });

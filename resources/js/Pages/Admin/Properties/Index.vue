@@ -28,6 +28,9 @@
                         <div class="min-w-0">
                             <RowTitle :href="route('admin.properties.edit', property.id)" :title="property.name">{{ property.name }}</RowTitle>
                             <p class="text-xs text-slate-500">{{ property.property_type }} · {{ property.owner }}</p>
+                            <p v-if="property.requested_compound_name" class="text-xs text-amber-700">
+                                Compound requested: {{ property.requested_compound_name }}
+                            </p>
                         </div>
                     </div>
                 </TableCell>

@@ -3,7 +3,9 @@
 namespace Tests\Feature\Property;
 
 use App\Models\User;
+use App\Services\OwnerRegistrationService;
 use Database\Seeders\PermissionSeeder;
+use Illuminate\Support\Arr;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
@@ -92,6 +94,30 @@ class CompoundTest extends TestCase
         $this->assertTrue(Property::sole()->compound->is($here));
     }
 
+    public function test_an_owner_requests_a_missing_compound_and_linking_one_clears_the_request(): void
+    {
+        $payload = $this->propertyPayload();
+
+        $this->actingAs(User::factory()->create()->assignRole(OwnerRegistrationService::ROLE))
+            ->post(route('supplier.properties.store'), [...$payload, 'requested_compound_name' => 'Palm Crescent'])
+            ->assertSessionHasNoErrors();
+
+        $property = Property::sole();
+        $this->assertNull($property->compound_id);
+        $this->assertSame('Palm Crescent', $property->requested_compound_name);
+
+        $compound = Compound::factory()->in(Area::find($payload['area_id']))->create();
+        $this->actingAs($this->admin())->put(route('admin.properties.update', $property), [
+            ...Arr::except($payload, ['image', 'gallery_images']),
+            'compound_id' => $compound->id,
+            'requested_compound_name' => 'Palm Crescent',
+        ])->assertSessionHasNoErrors();
+
+        $property->refresh();
+        $this->assertTrue($property->compound->is($compound));
+        $this->assertNull($property->requested_compound_name);
+    }
+
     public function test_the_listing_filters_by_compound_and_by_developer(): void
     {
         $developer = Developer::factory()->create();
@@ -116,12 +142,11 @@ class CompoundTest extends TestCase
     public function test_the_compound_page_derives_its_figures_from_listed_units_only(): void
     {
         $compound = Compound::factory()->create();
-        $thisYear = now()->year;
 
         $plans = app(PropertyPaymentPlanService::class);
-        $cheap = $this->listedIn($compound, ['purpose' => 'sale', 'price' => 1200000, 'delivery_year' => $thisYear - 1]);
+        $cheap = $this->listedIn($compound, ['purpose' => 'sale', 'price' => 1200000]);
         $plans->sync($cheap, [['down_payment_percent' => 0, 'installment_years' => 10, 'installment_frequency' => 'monthly']]);
-        $dear = $this->listedIn($compound, ['purpose' => 'sale', 'price' => 3000000, 'delivery_year' => $thisYear + 2]);
+        $dear = $this->listedIn($compound, ['purpose' => 'sale', 'price' => 3000000]);
         $plans->sync($dear, [['down_payment_percent' => 10, 'installment_years' => 5, 'installment_frequency' => 'quarterly']]);
 
         Property::factory()->create(['compound_id' => $compound->id, 'area_id' => $compound->area_id, 'is_published' => false, 'price' => 1]);
@@ -138,8 +163,7 @@ class CompoundTest extends TestCase
                 ->where('stats.min_price', 1200000)
                 ->where('stats.max_price', 3000000)
                 ->where('stats.from_monthly', 10000)
-                ->where('stats.delivery.ready', true)
-                ->where('stats.delivery.years', [$thisYear + 2])
+                ->missing('stats.delivery')
                 ->has('properties.data', 2));
     }
 
@@ -152,6 +176,38 @@ class CompoundTest extends TestCase
             ->assertInertia(fn ($page) => $page->where('stats.units', 0)->where('stats.from_monthly', null));
 
         $this->get(route('compounds.show', 'no-such-compound'))->assertNotFound();
+    }
+
+    public function test_the_developer_page_lists_every_compound_with_figures_from_listed_units(): void
+    {
+        $developer = Developer::factory()->create();
+        $empty = Compound::factory()->for($developer)->create();
+        $busy = Compound::factory()->for($developer)->create();
+        Compound::factory()->create();
+
+        $cheap = $this->listedIn($busy, ['purpose' => 'sale', 'price' => 1200000]);
+        app(PropertyPaymentPlanService::class)->sync($cheap, [
+            ['down_payment_percent' => 0, 'installment_years' => 10, 'installment_frequency' => 'monthly'],
+        ]);
+        $this->listedIn($busy, ['purpose' => 'sale', 'price' => 3000000]);
+        Property::factory()->create(['compound_id' => $empty->id, 'area_id' => $empty->area_id, 'is_published' => false, 'price' => 1]);
+
+        $this->get(route('developers.show', $developer->slug))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Users/Developer')
+                ->where('developer.name', $developer->name)
+                ->has('compounds.data', 2)
+                ->where('compounds.data.0.slug', $busy->slug)
+                ->where('compounds.data.0.units', 2)
+                ->where('compounds.data.0.min_price', 1200000)
+                ->where('compounds.data.0.from_monthly', 10000)
+                ->where('compounds.data.1.slug', $empty->slug)
+                ->where('compounds.data.1.units', 0)
+                ->where('compounds.data.1.min_price', null)
+                ->where('compounds.data.1.from_monthly', null));
+
+        $this->get(route('developers.show', 'no-such-developer'))->assertNotFound();
     }
 
     public function test_parents_with_children_cannot_be_deleted(): void

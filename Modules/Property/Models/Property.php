@@ -28,7 +28,7 @@ class Property extends Model
     protected $fillable = ['slug', 'name', 'description', 'address', 'price', 'bedrooms', 'bathrooms', 'garages', 'year_built', 'sqft',
         'google_map', 'is_published', 'property_type_id', 'area_id',
         'city_id', 'property_classification_id', 'purpose', 'status', 'floor', 'country_id', 'maintenance_deposit_percent',
-        'finishing', 'delivery_year', 'compound_id'];
+        'finishing', 'delivery_year', 'compound_id', 'requested_compound_name'];
     public $translatable = ['slug', 'name', 'description', 'address','floor'];
 
     protected $casts = [
@@ -140,12 +140,17 @@ class Property extends Model
     /** What a card's compound line shows. */
     public function scopeWithCompound(Builder $query): Builder
     {
-        return $query->with(['compound:id,slug,name,developer_id', 'compound.developer:id,name']);
+        return $query->with(['compound:id,slug,name,developer_id', 'compound.developer:id,slug,name']);
     }
 
     public function scopeInCompound(Builder $query, Compound $compound): Builder
     {
         return $query->where('compound_id', $compound->id);
+    }
+
+    public function scopeByDeveloper(Builder $query, int $developerId): Builder
+    {
+        return $query->whereRelation('compound', 'developer_id', $developerId);
     }
 
 

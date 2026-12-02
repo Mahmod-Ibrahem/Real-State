@@ -17,6 +17,7 @@ class CompoundSummaryResource extends JsonResource
             'name' => $this->name,
             'image' => $this->whenHas('image'),
             'developer' => $this->whenLoaded('developer', fn () => [
+                'slug' => $this->developer->slug,
                 'name' => $this->developer->name,
                 'logo' => $this->developer->logo,
             ]),

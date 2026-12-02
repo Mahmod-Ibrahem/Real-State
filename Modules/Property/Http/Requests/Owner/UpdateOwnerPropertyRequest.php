@@ -36,6 +36,7 @@ class UpdateOwnerPropertyRequest extends FormRequest
             'city_id' => ['required', Rule::exists('cities', 'id')->where('country_id', $this->input('country_id'))],
             'area_id' => ['required', Rule::exists('areas', 'id')->where('city_id', $this->input('city_id'))],
             'compound_id' => ['nullable', 'integer', Rule::exists('compounds', 'id')->where('area_id', $this->input('area_id'))],
+            'requested_compound_name' => ['nullable', 'string', 'max:150'],
             'property_type_id' => ['required', 'exists:property_types,id'],
             'property_classification_id' => ['required', 'exists:property_classifications,id'],
             'purpose' => ['required', Rule::enum(ListingPurpose::class)],

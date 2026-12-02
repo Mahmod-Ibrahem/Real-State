@@ -12,7 +12,9 @@
                     {{ compound.name }}
                 </Link>
                 <span v-if="compound.developer" class="mt-1 block truncate text-xs text-slate-500">
-                    by {{ compound.developer.name }}
+                    by
+                    <Link :href="route('developers.show', compound.developer.slug)"
+                          class="text-slate-500 no-underline transition-colors hover:text-sky-500">{{ compound.developer.name }}</Link>
                 </span>
             </div>
         </div>
@@ -27,7 +29,7 @@
 import {Link} from '@inertiajs/vue3';
 
 defineProps({
-    // Public CompoundSummaryResource: slug, name, image, developer {name, logo}
+    // Public CompoundSummaryResource: slug, name, image, developer {slug, name, logo}
     compound: {type: Object, required: true},
 });
 </script>

@@ -221,7 +221,8 @@ and `Support/DemoImages`, which call into the modules' seeders.
     phone and a note (saved as `message`) are optional. They get `source` **manual** ("Added manually"), start as
     new, and notify nobody: whoever adds one already knows about it.
 - **Compounds and developers** (`Modules/Compound`) form the chain **Developer → Compound → Property**.
-  - **Developer:** a name and a logo.
+  - **Developer:** a name, a `slug` (from the name), a logo and an optional plain-text description (a textarea in
+    the admin modal, translatable).
   - **Compound:** a name, a developer, one `area_id` (its city and country come from the area), a cover, a gallery
     (`compound_images`, no minimum), a rich description and amenities. Amenities are **Features**, the same list
     properties use (`compound_feature`).
@@ -231,15 +232,32 @@ and `Support/DemoImages`, which call into the modules' seeders.
     - The compound must be in the property's area. The property requests check `compounds.area_id`, and the property
       form lists only the chosen area's compounds.
     - Admins and owners can both pick it.
+    - **A compound that isn't on the site** can't be created by an owner. Instead, they type its name under the
+      select ("Compound not listed?"). It is saved as `properties.requested_compound_name` (plain text, not
+      translated), and the property goes to review as usual without a compound. Admins see the request on the
+      properties table and the edit form. They add the compound at `/admin/compounds`, or find it under another
+      spelling, then pick it on the property. Saving a property that has a `compound_id` clears the request
+      (`PropertyService`). An admin can also clear the request by hand to decline it. Nothing is linked
+      automatically.
   - Deleting a developer that still has compounds, or a compound that still has properties, is refused with a
     `BusinessRuleException`.
   - Payment plans and delivery years stay on the units.
   - **The public compound page** (`compounds.show`, `/compounds/{slug}`) lives in `Property`, like the owner page:
     `CompoundPageController` → `CompoundPageService`.
     - It shows the compound and its listed units.
-    - Its figures come **from `active()` units only**: unit count, price range, "from X/month" (the lowest
-      `monthlyInstallment()` across their plans) and delivery (ready and/or the future years).
+    - Its figures come **from `active()` units only**: unit count, price range and "from X/month" (the lowest
+      `monthlyInstallment()` across their plans). Delivery is not a compound figure: each unit card shows its own
+      ("Ready to move" or "Delivery 2031").
     - It opens for every compound, with an empty list when nothing is listed. There is no compounds index page.
+  - **The public developer page** (`developers.show`, `/developers/{slug}`) also lives in `Property`:
+    `DeveloperPageController` → `DeveloperPageService`.
+    - It shows the developer (logo, name, description) and **every** one of their compounds as a card linking to
+      the compound page. Compounds with listed units come first.
+    - Each card's figures come from that compound's `active()` units, like the compound page: units listed,
+      "from" price and "from X/month". A compound with nothing listed says so.
+    - It opens for every developer. There is no developers index page.
+    - Wherever a developer's name is shown (card compound line, "Part of" panel, compound page header), it links
+      to this page.
   - **Public search:** `compound=<id>`, and `developer=<id>` (a unit in any of that developer's compounds).
     - The sidebar lists only developers and compounds that have listed units.
     - Every property card shows a compound line linking to the compound's page. The property page shows a "Part of"

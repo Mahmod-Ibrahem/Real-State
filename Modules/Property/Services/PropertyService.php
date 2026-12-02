@@ -50,6 +50,7 @@ final class PropertyService
         return DB::transaction(function () use ($data, $owner, $reviewStatus): Property {
             $property = new Property($data);
             $this->dropSaleOnlyTerms($property);
+            $this->dropAnsweredCompoundRequest($property);
             $property->image = $this->storeImage($data['image'], self::IMAGE_TYPE);
             $property->forceFill([
                 'owner_id' => $owner->id,
@@ -71,6 +72,7 @@ final class PropertyService
         DB::transaction(function () use ($property, $data): void {
             $property->fill($data);
             $this->dropSaleOnlyTerms($property);
+            $this->dropAnsweredCompoundRequest($property);
             if (isset($data['image'])) {
                 $property->image = $this->storeImage($data['image'], self::IMAGE_TYPE);
             }
@@ -126,6 +128,13 @@ final class PropertyService
 
         if (! $property->purpose->allowsDeliveryDate()) {
             $property->delivery_year = null;
+        }
+    }
+
+    private function dropAnsweredCompoundRequest(Property $property): void
+    {
+        if ($property->compound_id) {
+            $property->requested_compound_name = null;
         }
     }
 

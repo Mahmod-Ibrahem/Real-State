@@ -45,6 +45,7 @@ class PropertyResource extends JsonResource
             'city_id' => $this->city_id,
             'area_id' => $this->area_id,
             'compound_id' => $this->compound_id,
+            'requested_compound_name' => $this->requested_compound_name,
         ];
     }
 }

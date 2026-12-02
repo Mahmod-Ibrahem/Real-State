@@ -32,7 +32,7 @@ final class ListingSearchService
             ->with(['propertyType', 'paymentPlans', 'owner:id,name,avatar,phone,phone_verified_at,whatsapp_phone,created_at'])
             ->withCompound()
             ->when($filters['search'], fn (Builder $query, string $search) => $query->where('name', 'like', "%{$search}%"))
-            ->when($filters['developer'], fn (Builder $query, int $developer) => $query->whereRelation('compound', 'developer_id', $developer));
+            ->when($filters['developer'], fn (Builder $query, int $developer) => $query->byDeveloper($developer));
 
         foreach (self::COLUMNS as $key => $column) {
             $query->when($filters[$key], fn (Builder $query, $value) => $query->where($column, $value));

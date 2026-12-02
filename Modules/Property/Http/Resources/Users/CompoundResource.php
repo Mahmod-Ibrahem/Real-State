@@ -20,6 +20,7 @@ class CompoundResource extends JsonResource
             'image' => $this->image,
             'gallery' => $this->whenLoaded('images', fn () => $this->images->pluck('image')),
             'developer' => $this->whenLoaded('developer', fn () => [
+                'slug' => $this->developer->slug,
                 'name' => $this->developer->name,
                 'logo' => $this->developer->logo,
             ]),

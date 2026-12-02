@@ -16,6 +16,7 @@ class StoreDeveloperRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255', Rule::unique('developers', 'name->' . app()->getLocale())],
+            'description' => ['nullable', 'string', 'max:2000'],
             'logo' => ['required', 'image', 'mimes:jpeg,png,jpg,webp,avif', 'max:2048'],
         ];
     }

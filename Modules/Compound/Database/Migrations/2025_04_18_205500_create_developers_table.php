@@ -10,7 +10,9 @@ return new class extends Migration
     {
         Schema::create('developers', function (Blueprint $table) {
             $table->id();
+            $table->string('slug')->unique();
             $table->string('name')->unique();
+            $table->text('description')->nullable();
             $table->string('logo');
             $table->timestamps();
         });
