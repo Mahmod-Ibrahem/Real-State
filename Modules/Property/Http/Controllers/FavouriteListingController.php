@@ -5,17 +5,24 @@ namespace Modules\Property\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Modules\Property\Http\Requests\FavouriteRequest;
 use Modules\Property\Http\Resources\Users\PropertyResource;
-use Modules\Property\Models\Property;
+use Modules\Property\Services\FavouriteListingService;
 use Illuminate\Support\Facades\Cookie;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class FavouriteListingController extends Controller
 {
-    public function index()
+    public function __construct(private readonly FavouriteListingService $favourites)
     {
-        $favouritesPropIds = json_decode(Cookie::get('favourite', '[]'));
-        $Properties = Property::whereIn('id', $favouritesPropIds)->get();
-        return Inertia::render('Favourite', ['properties' => PropertyResource::collection($Properties)]);
+    }
+
+    public function index(): Response
+    {
+        $propertyIds = array_filter((array) json_decode(Cookie::get('favourite', '[]'), true), 'is_numeric');
+
+        return Inertia::render('Favourite', [
+            'properties' => PropertyResource::collection($this->favourites->listed(array_values($propertyIds))),
+        ]);
     }
 
     public function store(FavouriteRequest $request)

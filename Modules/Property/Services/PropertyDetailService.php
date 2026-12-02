@@ -21,6 +21,8 @@ final class PropertyDetailService
             ->with([
                 'propertyImages',
                 'paymentPlans',
+                'compound:id,slug,name,image,developer_id',
+                'compound.developer:id,name,logo',
                 'owner' => fn (BelongsTo $owner) => $owner
                     ->select(['id', 'name', 'avatar', 'phone', 'phone_verified_at', 'whatsapp_phone', 'created_at'])
                     ->withCount(['properties as listed_properties_count' => fn (Builder $properties) => $properties->active()]),
@@ -35,6 +37,7 @@ final class PropertyDetailService
             ->where('property_type_id', $property->property_type_id)
             ->whereKeyNot($property->getKey())
             ->with('propertyImages')
+            ->withCompound()
             ->limit(self::RELATED_LIMIT)
             ->get();
     }

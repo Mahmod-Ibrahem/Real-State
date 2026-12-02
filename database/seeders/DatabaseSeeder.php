@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Modules\Compound\Database\Seeders\CompoundSeeder;
+use Modules\Compound\Database\Seeders\DeveloperSeeder;
 use Modules\Location\Database\Seeders\LocationSeeder;
 use Modules\Property\Database\Seeders\ClassificationSeeder;
 use Modules\Property\Database\Seeders\FeatureSeeder;
@@ -20,6 +22,8 @@ class DatabaseSeeder extends Seeder
             PropertyTypeSeeder::class,
             ClassificationSeeder::class,
             FeatureSeeder::class,
+            DeveloperSeeder::class,
+            CompoundSeeder::class,
             PropertySeeder::class,
         ]);
     }

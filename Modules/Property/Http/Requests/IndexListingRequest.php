@@ -27,7 +27,7 @@ class IndexListingRequest extends FormRequest
      * Normalised filters; ids and amounts are ints so the sidebar fields match the URL.
      *
      * @return array{search: ?string, purpose: ?string, type: ?int, city: ?int, area: ?int, classification: ?int,
-     *     country: ?int, payment: ?PaymentType, max_monthly: ?int, max_down_payment_percent: ?int,
+     *     country: ?int, developer: ?int, compound: ?int, payment: ?PaymentType, max_monthly: ?int, max_down_payment_percent: ?int,
      *     finishing: ?string, delivery: string|int|null, delivered_by: ?int}
      *     delivery is what the sidebar shows ('ready' or a year); delivered_by is the year the search uses (ready = this year)
      */
@@ -46,6 +46,8 @@ class IndexListingRequest extends FormRequest
             'area' => $positive('area'),
             'classification' => $positive('classification'),
             'country' => $positive('country'),
+            'developer' => $positive('developer'),
+            'compound' => $positive('compound'),
             'payment' => PaymentType::tryFrom((string) $this->query('payment')),
             'max_monthly' => $positive('max_monthly'),
             'max_down_payment_percent' => $percent === false ? null : $percent,

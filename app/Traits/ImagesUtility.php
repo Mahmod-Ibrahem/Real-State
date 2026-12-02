@@ -7,6 +7,7 @@ use App\Models\Review;
 use App\Models\Tour;
 use Exception;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
@@ -57,11 +58,21 @@ trait ImagesUtility
         return str_replace(url('storage'), '', $path);
     }
 
+    /** Only files uploaded for $type are deleted; seeded records share demo images. */
+    function deleteStoredImage(?string $url, string $type): void
+    {
+        if ($url !== null && str_starts_with($url, url('storage/' . $this->generatePath($type)))) {
+            File::delete(storage_path('app/public' . $this->getRelativePath($url)));
+        }
+    }
+
     function generatePath($type): string|array
     {
         return match ($type) {
             'category' => 'Images/Category/',
             'avatar' => 'Images/Avatars/',
+            'compound' => 'Images/Compounds/',
+            'developer' => 'Images/Developers/',
             'tour', 'tourCover' =>
                'Images/Tour/',
             default => 'Images/Default/',
@@ -83,6 +94,8 @@ trait ImagesUtility
                 $constraint->upsize();
             }),
             'avatar' => $image->cover(400, 400),
+            'compound' => $image->scaleDown(1600, 1200),
+            'developer' => $image->scaleDown(400, 400),
             'propertyType' => $image->resize(800, 550, function ($constraint) {
                 $constraint->aspectRatio();
                 $constraint->upsize();

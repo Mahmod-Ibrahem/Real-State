@@ -20,6 +20,7 @@ class PropertyFormOptionsResource extends JsonResource
             'countries' => LocationOptionResource::collection($this->resource['countries']),
             'cities' => LocationOptionResource::collection($this->resource['cities']),
             'areas' => LocationOptionResource::collection($this->resource['areas']),
+            'compounds' => CompoundOptionResource::collection($this->resource['compounds']),
             'purposes' => ListingPurpose::options(),
             'statuses' => PropertyStatus::options(),
             'installment_frequencies' => InstallmentFrequency::options(),

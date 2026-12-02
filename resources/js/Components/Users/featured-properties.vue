@@ -67,6 +67,7 @@
                             }}
                         </Link>
                         <PropertyTags :property="item" class="mt-[8px]"/>
+                        <CompoundLine v-if="item.compound" :compound="item.compound"/>
 
                         <ul
                             class="list-unstyled mt-3 py-3 border-top border-bottom d-flex align-items-center justify-content-between">
@@ -105,6 +106,7 @@
 import {onMounted, defineProps} from 'vue';
 import feather from 'feather-icons';
 import OwnerLink from '@/Components/Users/OwnerLink.vue';
+import CompoundLine from '@/Components/Users/CompoundLine.vue';
 import PropertyTags from '@/Components/Users/PropertyTags.vue';
 import PropertyStatusRibbon from '@/Components/Users/PropertyStatusRibbon.vue';
 import {Link} from '@inertiajs/inertia-vue3';

@@ -2,6 +2,7 @@
 
 namespace Modules\Property\Models;
 
+use Modules\Compound\Models\Compound;
 use Modules\Property\Database\Factories\PropertyFactory;
 use Modules\Location\Models\Country;
 use Modules\Location\Models\Area;
@@ -27,7 +28,7 @@ class Property extends Model
     protected $fillable = ['slug', 'name', 'description', 'address', 'price', 'bedrooms', 'bathrooms', 'garages', 'year_built', 'sqft',
         'google_map', 'is_published', 'property_type_id', 'area_id',
         'city_id', 'property_classification_id', 'purpose', 'status', 'floor', 'country_id', 'maintenance_deposit_percent',
-        'finishing', 'delivery_year'];
+        'finishing', 'delivery_year', 'compound_id'];
     public $translatable = ['slug', 'name', 'description', 'address','floor'];
 
     protected $casts = [
@@ -91,6 +92,11 @@ class Property extends Model
         return $this->belongsTo(City::class);
     }
 
+    public function compound(): BelongsTo
+    {
+        return $this->belongsTo(Compound::class);
+    }
+
     public function features(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(Feature::class, 'feature_property');
@@ -129,6 +135,17 @@ class Property extends Model
     public function scopeOwnedBy(Builder $query, User $owner): Builder
     {
         return $query->where('owner_id', $owner->id);
+    }
+
+    /** What a card's compound line shows. */
+    public function scopeWithCompound(Builder $query): Builder
+    {
+        return $query->with(['compound:id,slug,name,developer_id', 'compound.developer:id,name']);
+    }
+
+    public function scopeInCompound(Builder $query, Compound $compound): Builder
+    {
+        return $query->where('compound_id', $compound->id);
     }
 
 

@@ -11,13 +11,11 @@ class PropertyResource extends JsonResource
 
     public function toArray(Request $request): array
     {
-        $locale = $request->input('locale', 'en');
-
         return [
             'id' => $this->id,
-            'name' => $this->getTranslation('name', $locale, $this->name),
-            'description' => $this->getTranslation('description', $locale, $this->description),
-            'address' => $this->getTranslation('address', $locale, $this->address),
+            'name' => $this->name,
+            'description' => $this->description,
+            'address' => $this->address,
             'price' => $this->price,
             'maintenance_deposit_percent' => $this->maintenance_deposit_percent,
             'payment_plans' => $this->whenLoaded('paymentPlans', fn () => $this->paymentPlans->map(fn ($plan) => [
@@ -46,6 +44,7 @@ class PropertyResource extends JsonResource
             'country_id' => $this->country_id,
             'city_id' => $this->city_id,
             'area_id' => $this->area_id,
+            'compound_id' => $this->compound_id,
         ];
     }
 }

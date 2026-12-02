@@ -120,7 +120,6 @@ class FinishingDeliveryTest extends TestCase
             'address' => '12 Nile Street',
             'year_built' => 2015,
             'sqft' => 1200,
-            'locale' => 'en',
             'country_id' => $area->city->country_id,
             'city_id' => $area->city_id,
             'area_id' => $area->id,

@@ -15,7 +15,7 @@ import {useForm} from '@inertiajs/vue3';
 import FormModal from '@/Components/Admin/ui/FormModal.vue';
 import SelectField from '@/Components/Admin/ui/SelectField.vue';
 import TextField from '@/Components/Admin/ui/TextField.vue';
-import {currentLocale, resetFormOnOpen, saveResource} from '@/Composables/useResourceForm.js';
+import {resetFormOnOpen, saveResource} from '@/Composables/useResourceForm.js';
 
 const props = defineProps({
     open: {type: Boolean, default: false},
@@ -31,11 +31,9 @@ const cityOptions = computed(() =>
     props.cities.map((city) => ({id: city.id, name: city.country ? `${city.name} (${city.country})` : city.name}))
 );
 
-const locale = currentLocale();
 const fields = () => ({
     city_id: props.area?.cityId ?? '',
     name: props.area?.name ?? '',
-    locale,
 });
 
 const form = useForm(fields());

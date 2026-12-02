@@ -23,7 +23,6 @@ class PropertyClassificationRequest extends FormRequest
     {
         return [
             'name' => 'required|string',
-            'locale' => 'required|string|in:en,ar',
         ];
     }
 }

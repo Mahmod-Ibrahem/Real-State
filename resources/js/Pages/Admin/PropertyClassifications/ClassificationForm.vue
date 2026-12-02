@@ -12,7 +12,7 @@
 import {useForm} from '@inertiajs/vue3';
 import FormModal from '@/Components/Admin/ui/FormModal.vue';
 import TextField from '@/Components/Admin/ui/TextField.vue';
-import {currentLocale, resetFormOnOpen, saveResource} from '@/Composables/useResourceForm.js';
+import {resetFormOnOpen, saveResource} from '@/Composables/useResourceForm.js';
 
 const props = defineProps({
     open: {type: Boolean, default: false},
@@ -21,10 +21,8 @@ const props = defineProps({
 });
 const emit = defineEmits(['close']);
 
-const locale = currentLocale();
 const fields = () => ({
     name: props.classification?.name ?? '',
-    locale,
 });
 
 const form = useForm(fields());

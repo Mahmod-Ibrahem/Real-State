@@ -6,6 +6,7 @@ use App\Enums\NotificationPermission;
 use App\Services\OwnerRegistrationService;
 use BackedEnum;
 use Illuminate\Database\Seeder;
+use Modules\Compound\Enums\CompoundPermission;
 use Modules\Content\Enums\ContentPermission;
 use Modules\Dashboard\Enums\DashboardPermission;
 use Modules\Lead\Enums\LeadPermission;
@@ -25,6 +26,7 @@ class PermissionSeeder extends Seeder
         NotificationPermission::class,
         DashboardPermission::class,
         PropertyPermission::class,
+        CompoundPermission::class,
         LocationPermission::class,
         LeadPermission::class,
         ContentPermission::class,

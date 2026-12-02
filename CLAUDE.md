@@ -220,6 +220,30 @@ and `Support/DemoImages`, which call into the modules' seeders.
     `create own property leads` for their own (`supplier.leads.store`). Name and property are required; email,
     phone and a note (saved as `message`) are optional. They get `source` **manual** ("Added manually"), start as
     new, and notify nobody: whoever adds one already knows about it.
+- **Compounds and developers** (`Modules/Compound`) form the chain **Developer → Compound → Property**.
+  - **Developer:** a name and a logo.
+  - **Compound:** a name, a developer, one `area_id` (its city and country come from the area), a cover, a gallery
+    (`compound_images`, no minimum), a rich description and amenities. Amenities are **Features**, the same list
+    properties use (`compound_feature`).
+  - Only admins manage them: `/admin/developers` (modal), `/admin/compounds` (form page), `CompoundPermission`.
+  - A property **may** belong to a compound (`properties.compound_id`).
+    - This is the one optional parent link: nullable, but still `restrictOnDelete`, never `nullOnDelete`.
+    - The compound must be in the property's area. The property requests check `compounds.area_id`, and the property
+      form lists only the chosen area's compounds.
+    - Admins and owners can both pick it.
+  - Deleting a developer that still has compounds, or a compound that still has properties, is refused with a
+    `BusinessRuleException`.
+  - Payment plans and delivery years stay on the units.
+  - **The public compound page** (`compounds.show`, `/compounds/{slug}`) lives in `Property`, like the owner page:
+    `CompoundPageController` → `CompoundPageService`.
+    - It shows the compound and its listed units.
+    - Its figures come **from `active()` units only**: unit count, price range, "from X/month" (the lowest
+      `monthlyInstallment()` across their plans) and delivery (ready and/or the future years).
+    - It opens for every compound, with an empty list when nothing is listed. There is no compounds index page.
+  - **Public search:** `compound=<id>`, and `developer=<id>` (a unit in any of that developer's compounds).
+    - The sidebar lists only developers and compounds that have listed units.
+    - Every property card shows a compound line linking to the compound's page. The property page shows a "Part of"
+      panel above "Listed by".
 - Public listing = `ListingController@index` with query filters (`/listing?purpose=sale&city=3`). There are no
   separate Buy/Rent pages.
 

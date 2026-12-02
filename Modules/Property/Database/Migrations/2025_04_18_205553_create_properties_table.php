@@ -31,6 +31,7 @@ return new class extends Migration {
             $table->foreignId('property_type_id')->constrained('property_types')->onDelete('cascade');
             $table->foreignId('area_id')->constrained('areas');
             $table->foreignId('city_id')->constrained('cities');
+            $table->foreignId('compound_id')->nullable()->constrained('compounds')->restrictOnDelete();
             $table->string('purpose')->index(); // Modules\Property\Enums\ListingPurpose
             $table->string('status')->default('available')->index(); // Modules\Property\Enums\PropertyStatus
             $table->foreignId('property_classification_id')->nullable()->constrained('property_classifications')->onDelete('set null');

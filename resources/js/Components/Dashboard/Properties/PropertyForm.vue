@@ -23,6 +23,9 @@
             <SelectField v-model="form.area_id" label="Area" :options="cityAreas" :disabled="!form.city_id"
                          :placeholder="form.city_id ? 'Select an area' : 'Select a city first'" required
                          :error="form.errors.area_id"/>
+            <SelectField v-model="form.compound_id" label="Compound" :options="areaCompounds" :disabled="!form.area_id"
+                         placeholder="Select an area first" :hint="compoundHint"
+                         :error="form.errors.compound_id"/>
             <TextField v-model="form.address" label="Address" placeholder="Street and building" required
                        :error="form.errors.address"/>
             <TextField v-model="form.google_map" label="Google Maps embed" type="textarea" :rows="3"
@@ -73,8 +76,8 @@
             <ImageField v-model="form.image" label="Cover image" :current-url="property?.image ?? ''"
                         hint="The main photo on cards and the property page." :required="!property"
                         :error="form.errors.image" class="sm:col-span-2"/>
-            <PropertyGallery v-model="form.gallery_images" v-model:removed-ids="form.removed_image_ids" :saved="gallery"
-                             :saving="form.processing" :progress="form.progress" :error="galleryError" class="sm:col-span-2"/>
+            <GalleryField v-model="form.gallery_images" v-model:removed-ids="form.removed_image_ids" :saved="gallery" required
+                          :saving="form.processing" :progress="form.progress" :error="galleryError" class="sm:col-span-2"/>
         </FormSection>
     </FormCard>
 </template>
@@ -91,9 +94,9 @@ import TextField from '@/Components/Admin/ui/TextField.vue';
 import ToggleField from '@/Components/Admin/ui/ToggleField.vue';
 import YearPickerField from '@/Components/Admin/ui/YearPickerField.vue';
 import PaymentPlansField from './PaymentPlansField.vue';
-import PropertyGallery from './PropertyGallery.vue';
+import GalleryField from '@/Components/Dashboard/GalleryField.vue';
 import {PROPERTY_FORM_PROPS} from './formProps.js';
-import {currentLocale, saveResource} from '@/Composables/useResourceForm.js';
+import {saveResource} from '@/Composables/useResourceForm.js';
 
 defineOptions({inheritAttrs: false});
 
@@ -116,6 +119,7 @@ const form = useForm({
     country_id: props.property?.country_id ?? '',
     city_id: props.property?.city_id ?? '',
     area_id: props.property?.area_id ?? '',
+    compound_id: props.property?.compound_id ?? '',
     address: props.property?.address ?? '',
     google_map: props.property?.google_map ?? '',
     purpose: props.property?.purpose ?? '',
@@ -136,7 +140,6 @@ const form = useForm({
     image: null,
     gallery_images: [],
     removed_image_ids: [],
-    locale: currentLocale(),
 });
 
 const countryCities = computed(() => props.cities.data.filter((city) => city.country_id === form.country_id));
@@ -146,6 +149,17 @@ watch(() => form.country_id, () => {
 });
 watch(() => form.city_id, () => {
     if (!cityAreas.value.some((area) => area.id === form.area_id)) form.area_id = '';
+});
+
+const NO_COMPOUND = {id: '', name: 'No compound'};
+const areaCompounds = computed(() => form.area_id
+    ? [NO_COMPOUND, ...props.compounds.data.filter((compound) => compound.area_id === form.area_id)]
+    : []);
+const compoundHint = computed(() => form.area_id && areaCompounds.value.length === 1
+    ? 'There are no compounds in this area yet.'
+    : 'Optional. Lists the compounds in the chosen area.');
+watch(() => form.area_id, () => {
+    if (!areaCompounds.value.some((compound) => compound.id === form.compound_id)) form.compound_id = '';
 });
 
 const allowedStatuses = computed(() =>

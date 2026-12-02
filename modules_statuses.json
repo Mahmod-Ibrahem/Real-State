@@ -4,5 +4,6 @@
     "Lead": true,
     "Content": true,
     "Dashboard": true,
-    "Users": true
+    "Users": true,
+    "Compound": true
 }

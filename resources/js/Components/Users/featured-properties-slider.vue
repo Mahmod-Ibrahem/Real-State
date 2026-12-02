@@ -24,6 +24,7 @@
                                     item.name
                                 }}
                             </Link>
+                            <CompoundLine v-if="item.compound" :compound="item.compound"/>
 
                             <ul
                                 class="list-unstyled mt-3 py-3 border-top border-bottom d-flex align-items-center justify-content-between">
@@ -60,6 +61,7 @@
 import {ref, onMounted} from 'vue';
 import {Link} from '@inertiajs/vue3'
 import {tns} from 'tiny-slider/src/tiny-slider';
+import CompoundLine from '@/Components/Users/CompoundLine.vue';
 
 const props = defineProps(['relatedProperties'])
 

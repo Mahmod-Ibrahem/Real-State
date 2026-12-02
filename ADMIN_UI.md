@@ -124,9 +124,9 @@ inside the dialog.
 | `ui/ImagesField.vue` | Gallery grid: `aspect-[4/3] rounded-lg` tiles + a dashed “Add photos” tile. Picked photos go through a crop queue (“Crop & next”, “Skip”, “Cancel all”, “2 of 5”); cropped ones show as dashed-indigo “New” tiles, removable before upload. `v-model` is the cropped `File[]`; `saved` (`[{id, url}]`) renders already-saved tiles first with a remove button (`@remove`). Thumbnails open `ImageLightbox`. |
 | `ui/ImageCropDialog.vue` | `Modal` around `vue-advanced-cropper`: fixed aspect frame, rotate left/right, output capped at 1600px, JPEG 0.9. Only used through `ImageField`/`ImagesField`. |
 | `ui/ImageLightbox.vue` | Full-screen preview (`bg-slate-900/85`, `object-contain`), closes on click or Esc. |
-| Gallery | The property gallery lives **inside the property form** (`Components/Dashboard/Properties/PropertyGallery.vue`, Media section), mirroring Mr Egypt Tours' `TourGalleryManager`. It has **no controller or routes of its own**: everything is saved with the property by the admin or owner `PropertyController`. New cropped photos go as `gallery_images[]`; removing a saved photo hides its tile and adds its id to `removed_image_ids[]` (“N to remove on save”, with Undo), and the server deletes those files on update. While saving, an indigo progress bar shows the upload (`form.progress`). |
+| Gallery | A gallery lives **inside its record's form** (`Components/Dashboard/GalleryField.vue`, in the Media section of the property and compound forms; `required` adds the asterisk), mirroring Mr Egypt Tours' `TourGalleryManager`. It has **no controller or routes of its own**: everything is saved with the record by its controller (admin or owner `PropertyController`, admin `CompoundController`). New cropped photos go as `gallery_images[]`; removing a saved photo hides its tile and adds its id to `removed_image_ids[]` (“N to remove on save”, with Undo), and the server deletes those files on update. While saving, an indigo progress bar shows the upload (`form.progress`). |
 | `ui/Toast.vue` + `Composables/useToast.js` | Top-right, white, `rounded-xl border shadow-lg`, green/red left icon. Every create/update/delete shows one. |
-| `Composables/useResourceForm.js` | `saveResource(form, 'admin.cities', 'city', {id, multipart, onSuccess})`: `post` to `.store` or `put` to `.update` (multipart updates are sent as POST + `_method=put` so files upload), then toasts “City created/updated”; server `errors.database` → error toast. Forms send `locale: page.props.locale` (the content language chosen in the top bar), never a hard-coded `'en'`. `resetFormOnOpen(form, () => props.open, () => fields)` refills a modal form with the record being edited (or blanks) and clears errors each time it opens. |
+| `Composables/useResourceForm.js` | `saveResource(form, 'admin.cities', 'city', {id, multipart, onSuccess})`: `post` to `.store` or `put` to `.update` (multipart updates are sent as POST + `_method=put` so files upload), then toasts “City created/updated”; server `errors.database` → error toast. Forms never send a `locale`: Spatie Translatable reads and writes translatable fields in the app locale (the content language chosen in the top bar), and requests don't validate one. `resetFormOnOpen(form, () => props.open, () => fields)` refills a modal form with the record being edited (or blanks) and clears errors each time it opens. |
 | `Composables/useResourceModal.js` | List-page modal state: `{isOpen, record, openCreate(), openEdit(row), close()}`. `record` is `null` when creating. |
 | `Composables/useConfirmDelete.js` | `confirmDelete(routeName, id, noun)`: confirm dialog → `router.delete` → success or error toast (server errors come back as `errors.database`). Tables never re-implement this. |
 
@@ -151,13 +151,13 @@ inside the dialog.
     first asks for a reason, Pending is a `disabled` option), the page handles the choice and owns **one** shared
     modal for the whole table, never one per row.
 - **Modal create/edit** for small resources: property types, classifications, features, feature types,
-  countries, cities, areas, FAQs, users. The list page owns a `useResourceModal()`; the toolbar's “Add …” button
+  countries, cities, areas, developers, FAQs, users. The list page owns a `useResourceModal()`; the toolbar's “Add …” button
   (`TableCard creatable @create`) calls `openCreate()`, `RowActions editable @edit` calls `openEdit(row)`; one
   `XForm.vue` renders `FormModal` (title “New city” / “Edit Cairo”). On success the modal closes and the list
   refreshes in place; on validation errors it stays open with the errors under the fields. The list
   controller passes the select options the form needs (e.g. `countries` for cities), and `store`/`update`
   `redirect()->back()` so page and search survive. The row resource must carry every field the form edits.
-- **Form page** for big forms (properties, lead details): layout with `title="New property"` /
+- **Form page** for big forms (properties, compounds, lead details): layout with `title="New property"` /
   `"Edit …"` → `FormCard` (fills the content width, no `max-w-*` cap on forms or their wrappers) → fields.
   Related fields sit in a `grid gap-5 sm:grid-cols-2`. Cancel returns to the list. Validation errors render
   under each field from `form.errors`.

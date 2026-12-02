@@ -24,7 +24,6 @@ class CityRequest extends FormRequest
         return [
             'name' => 'required|string',
             'country_id' => 'required|exists:countries,id',
-            'locale' => 'required|string|in:en,ar',
         ];
     }
 }

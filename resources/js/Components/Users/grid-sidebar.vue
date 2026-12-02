@@ -40,6 +40,22 @@
                     <option v-for="area in visibleAreas" :key="area.id" :value="area.id">{{ area.name }}</option>
                 </select>
             </div>
+            <template v-if="compounds.length">
+                <div class="mt-[20px]">
+                    <label for="filter-developer" :class="LABEL">Developer</label>
+                    <select id="filter-developer" v-model="form.developer" :class="CONTROL">
+                        <option value="">Any developer</option>
+                        <option v-for="developer in developers" :key="developer.id" :value="developer.id">{{ developer.name }}</option>
+                    </select>
+                </div>
+                <div class="mt-[20px]">
+                    <label for="filter-compound" :class="LABEL">Compound</label>
+                    <select id="filter-compound" v-model="form.compound" :class="CONTROL">
+                        <option value="">Any compound</option>
+                        <option v-for="compound in visibleCompounds" :key="compound.id" :value="compound.id">{{ compound.name }}</option>
+                    </select>
+                </div>
+            </template>
             <div class="mt-[20px]">
                 <label for="filter-type" :class="LABEL">Property type</label>
                 <select id="filter-type" v-model="form.type" :class="CONTROL">
@@ -143,6 +159,9 @@ const props = defineProps({
     classifications: Object,
     areas: Object,
     countries: Object,
+    // Compounds with listed units [{id, name, developer_id}] and their developers [{id, name}]
+    compounds: {type: Array, default: () => []},
+    developers: {type: Array, default: () => []},
     // PaymentType options [{id, name}]
     paymentTypes: {type: Array, default: () => []},
     // FinishingType options [{id, name}]
@@ -158,6 +177,8 @@ const form = useForm({
     city: props.filters.city ?? '',
     area: props.filters.area ?? '',
     country: props.filters.country ?? '',
+    developer: props.filters.developer ?? '',
+    compound: props.filters.compound ?? '',
     classification: props.filters.classification ?? '',
     payment: props.filters.payment ?? '',
     max_monthly: props.filters.max_monthly ?? '',
@@ -183,6 +204,12 @@ watch(() => form.country, () => {
 });
 watch(visibleAreas, () => {
     if (form.area && !visibleAreas.value.some(area => area.id === form.area)) form.area = '';
+});
+const visibleCompounds = computed(() =>
+    form.developer ? props.compounds.filter(compound => compound.developer_id === form.developer) : props.compounds
+);
+watch(visibleCompounds, () => {
+    if (form.compound && !visibleCompounds.value.some(compound => compound.id === form.compound)) form.compound = '';
 });
 
 // Payment plans and delivery dates exist only on sale listings, and a cash search has no budget to match.

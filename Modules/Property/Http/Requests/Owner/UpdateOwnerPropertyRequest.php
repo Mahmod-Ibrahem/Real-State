@@ -32,10 +32,10 @@ class UpdateOwnerPropertyRequest extends FormRequest
             'year_built' => ['nullable', 'numeric'],
             'sqft' => ['required', 'numeric'],
             'google_map' => ['nullable', 'string'],
-            'locale' => ['required', 'string', 'in:en,ar'],
             'country_id' => ['required', 'exists:countries,id'],
             'city_id' => ['required', Rule::exists('cities', 'id')->where('country_id', $this->input('country_id'))],
             'area_id' => ['required', Rule::exists('areas', 'id')->where('city_id', $this->input('city_id'))],
+            'compound_id' => ['nullable', 'integer', Rule::exists('compounds', 'id')->where('area_id', $this->input('area_id'))],
             'property_type_id' => ['required', 'exists:property_types,id'],
             'property_classification_id' => ['required', 'exists:property_classifications,id'],
             'purpose' => ['required', Rule::enum(ListingPurpose::class)],
@@ -63,6 +63,7 @@ class UpdateOwnerPropertyRequest extends FormRequest
         return [
             'city_id.exists' => __('The selected city is not in the selected country.'),
             'area_id.exists' => __('The selected area is not in the selected city.'),
+            'compound_id.exists' => __('The selected compound is not in the selected area.'),
             'payment_plans.max' => __('A property can have up to 3 payment plans.'),
             'status.Illuminate\Validation\Rules\Enum' => __('This status does not match the listing purpose (Sold is for sale listings, Rented is for rent listings).'),
         ];

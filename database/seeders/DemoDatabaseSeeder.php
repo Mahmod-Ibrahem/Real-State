@@ -8,6 +8,8 @@ use Modules\Location\Database\Seeders\LocationSeeder;
 use Modules\Property\Database\Seeders\PropertySeeder;
 use Modules\Property\Database\Seeders\FeatureSeeder;
 use Modules\Content\Database\Seeders\FaqSeeder;
+use Modules\Compound\Database\Seeders\CompoundSeeder;
+use Modules\Compound\Database\Seeders\DeveloperSeeder;
 
 use App\Models\User;
 use Database\Seeders\Support\DemoImages;
@@ -35,6 +37,8 @@ class DemoDatabaseSeeder extends Seeder
             PropertyTypeSeeder::class,
             ClassificationSeeder::class,
             FeatureSeeder::class,
+            DeveloperSeeder::class,
+            CompoundSeeder::class,
             PropertySeeder::class,
             FaqSeeder::class,
         ]);

@@ -208,6 +208,7 @@
 
             <div class="col-lg-4 col-md-5 col-12">
                 <div class="sticky-bar">
+                    <CompoundPanel v-if="property.compound" :compound="property.compound" class="mb-[16px]"/>
                     <ListedBy v-if="property.owner" :owner="property.owner" class="mb-[16px]"/>
                     <ContactOwnerPanel :property="property"/>
                 </div>
@@ -219,6 +220,7 @@
 <script setup>
 import feather from 'feather-icons';
 import ContactOwnerPanel from './ContactOwnerPanel.vue';
+import CompoundPanel from './CompoundPanel.vue';
 import ListedBy from './ListedBy.vue';
 import PropertyTags from './PropertyTags.vue';
 import PaymentPlans from './PaymentPlans.vue';

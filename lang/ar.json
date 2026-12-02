@@ -76,5 +76,8 @@
     "Core & shell": "طوب أحمر",
     "Semi-finished": "نصف تشطيب",
     "Fully finished": "تشطيب كامل",
-    "Furnished": "مفروش"
+    "Furnished": "مفروش",
+    "The selected compound is not in the selected area.": "الكمبوند المختار ليس في المنطقة المختارة.",
+    "This developer still has compounds. Move or delete them first.": "هذا المطور لا يزال لديه كمبوندات. انقلها أو احذفها أولًا.",
+    "This compound still has properties. Move or delete them first.": "هذا الكمبوند لا يزال به عقارات. انقلها أو احذفها أولًا."
 }

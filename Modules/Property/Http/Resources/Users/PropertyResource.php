@@ -42,6 +42,7 @@ class PropertyResource extends JsonResource
             'finishing' => ['id' => $this->finishing->value, 'name' => $this->finishing->label()],
             'delivery' => ['ready' => $this->isReady(), 'year' => $this->isReady() ? null : $this->delivery_year],
             'google_map' => $this->google_map,
+            'compound' => CompoundSummaryResource::make($this->whenLoaded('compound')),
             'owner' => OwnerResource::make($this->whenLoaded('owner')),
             'owner_contact' => $this->whenLoaded('owner', fn () => [
                 'call' => $this->owner?->phone !== null,

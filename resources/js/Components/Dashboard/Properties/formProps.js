@@ -4,6 +4,7 @@ export const PROPERTY_FORM_PROPS = {
     countries: {type: Object, required: true},
     cities: {type: Object, required: true},
     areas: {type: Object, required: true},
+    compounds: {type: Object, required: true},
     purposes: {type: Array, required: true},
     statuses: {type: Array, required: true},
     installment_frequencies: {type: Array, required: true},

@@ -1,8 +1,10 @@
 import {
+    BriefcaseIcon,
     BuildingOffice2Icon,
     BuildingLibraryIcon,
     ChatBubbleLeftRightIcon,
     GlobeAltIcon,
+    HomeModernIcon,
     InboxIcon,
     ListBulletIcon,
     MapPinIcon,
@@ -25,6 +27,8 @@ const ADMIN_GROUPS = [
         label: 'Listings',
         items: [
             {label: 'Properties', route: 'admin.properties.index', icon: BuildingOffice2Icon},
+            {label: 'Compounds', route: 'admin.compounds.index', icon: HomeModernIcon},
+            {label: 'Developers', route: 'admin.developers.index', icon: BriefcaseIcon},
             {label: 'Property types', route: 'admin.property-types.index', icon: SwatchIcon},
             {label: 'Classifications', route: 'admin.property-classifications.index', icon: TagIcon},
             {label: 'Features', route: 'admin.property-features.index', icon: ListBulletIcon},

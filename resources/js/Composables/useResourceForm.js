@@ -1,11 +1,7 @@
 import {watch} from 'vue';
-import {usePage} from '@inertiajs/vue3';
 import {showToast} from '@/Composables/useToast.js';
 
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-
-/** The content language picked in the admin top bar; sent with translatable forms. */
-export const currentLocale = () => usePage().props.locale ?? 'en';
 
 /**
  * Create or update a resource and toast the result.
@@ -41,7 +37,7 @@ export function saveResource(form, routeBase, noun, {id = null, multipart = fals
 /**
  * Refill a modal form every time the modal opens: the record being edited, or blanks when creating.
  *
- *   resetFormOnOpen(form, () => props.open, () => ({name: props.city?.name ?? '', locale: currentLocale()}))
+ *   resetFormOnOpen(form, () => props.open, () => ({name: props.city?.name ?? ''}))
  */
 export function resetFormOnOpen(form, isOpen, fields) {
     watch(isOpen, (open) => {

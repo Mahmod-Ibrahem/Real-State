@@ -1,0 +1,11 @@
+{
+    "name": "Compound",
+    "alias": "compound",
+    "description": "Developers and compounds",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Compound\\Providers\\CompoundServiceProvider"
+    ],
+    "files": []
+}

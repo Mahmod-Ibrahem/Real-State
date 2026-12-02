@@ -22,6 +22,7 @@ final class OwnerPageService
             ->active()
             ->ownedBy($owner)
             ->with(['propertyType', 'paymentPlans'])
+            ->withCompound()
             ->latest()
             ->paginate(self::PER_PAGE)
             ->withQueryString();

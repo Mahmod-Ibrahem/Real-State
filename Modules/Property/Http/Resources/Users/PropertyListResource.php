@@ -27,6 +27,7 @@ class PropertyListResource extends JsonResource
         'status' => $this->status->badge(),
         'finishing' => ['id' => $this->finishing->value, 'name' => $this->finishing->label()],
         'delivery' => ['ready' => $this->isReady(), 'year' => $this->isReady() ? null : $this->delivery_year],
+        'compound' => CompoundSummaryResource::make($this->whenLoaded('compound')),
         'owner' => OwnerResource::make($this->whenLoaded('owner')),
     ];
     }
