@@ -23,7 +23,6 @@ class EmailCodeVerificationTest extends TestCase
     {
         parent::setUp();
 
-        $this->withoutVite();
         $this->seed(PermissionSeeder::class);
         config(['services.email_verification.driver' => 'mail']);
         Notification::fake();

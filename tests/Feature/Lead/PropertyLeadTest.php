@@ -26,7 +26,6 @@ class PropertyLeadTest extends TestCase
     {
         parent::setUp();
 
-        $this->withoutVite();
         $this->seed(PermissionSeeder::class);
         Notification::fake();
     }

@@ -11,13 +11,6 @@ class PropertyDetailTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->withoutVite();
-    }
-
     public function test_a_listed_property_opens_with_only_listed_related_properties(): void
     {
         $property = Property::factory()->create(['is_published' => true]);

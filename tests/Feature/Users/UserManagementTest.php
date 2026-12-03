@@ -24,7 +24,6 @@ class UserManagementTest extends TestCase
     {
         parent::setUp();
 
-        $this->withoutVite();
         $this->seed(PermissionSeeder::class);
         $this->admin = User::factory()->create(['name' => 'Admin'])->assignRole(PermissionSeeder::SUPER_ADMIN);
     }

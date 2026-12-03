@@ -32,7 +32,6 @@ class PaymentPlanTest extends TestCase
     {
         parent::setUp();
 
-        $this->withoutVite();
         $this->storagePath = sys_get_temp_dir() . '/qeima-test-storage-' . uniqid();
         $this->app->useStoragePath($this->storagePath);
         $this->seed(PermissionSeeder::class);

@@ -20,7 +20,6 @@ class NotificationBellTest extends TestCase
     {
         parent::setUp();
 
-        $this->withoutVite();
         $this->seed(PermissionSeeder::class);
     }
 

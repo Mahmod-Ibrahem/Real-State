@@ -21,7 +21,6 @@ class PhoneVerificationTest extends TestCase
     {
         parent::setUp();
 
-        $this->withoutVite();
         $this->seed(PermissionSeeder::class);
         config(['services.phone_verification.driver' => 'log']);
     }
