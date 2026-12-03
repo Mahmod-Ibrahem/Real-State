@@ -17,5 +17,4 @@ export default defineConfig({
             },
         }),
     ],
-    base: '/RealState/public/build/', // ✅ Add this line to automatically prepend "RealState/public/"
 });
